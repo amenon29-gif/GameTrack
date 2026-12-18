@@ -4,17 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Favorite Teams | GameTrack</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
   <script src="/favorites.js" defer></script>
 </head>
 <body>
+  <header>
+    <h1>GameTrack</h1>
+    <p>Follow your favorite NBA and NFL teams.</p>
+  </header>
+  
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/favorites.html">Favorites</a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+  </nav>
   <main>
-    <h1>Favorite Teams</h1>
-    <button type="button" data-favorite data-league="NBA"
-      data-team-id="demo-celtics" data-team-name="Boston Celtics" disabled>
-      Save Boston Celtics
-    </button>
-    <p id="favorites-status" role="status"></p>
-    <ul id="favorites-list"></ul>
+     <section>
+      <h2>Favorite Teams</h2>
+      <p>View and manage your saved NBA and NFL teams.</p>
+      <p id="favorites-status" role="status"></p>
+      <ul id="favorites-list"></ul>
+    </section>
   </main>
+  <footer>
+    <p>GameTrack | INST377 Final Project</p>
+  </footer>
 </body>
 </html>

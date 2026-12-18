@@ -82,6 +82,157 @@ app.post('/favorite', async (req, res) => {
   return res.status(201).json({ message: 'Favorite saved.' });
 });
 
+
+// Remove a favorite team
+app.delete('/favorite', async (req, res) => {
+  const { league, teamId } = req.body;
+
+  if (!['NBA', 'NFL'].includes(league) ||
+      typeof teamId !== 'string' ||
+      !/^[a-zA-Z0-9-]{1,64}$/.test(teamId)) {
+    return res.status(400).json({
+      error: 'Invalid league or team ID.'
+    });
+  }
+
+  const { error } = await supabase
+    .from('favorite_teams')
+    .delete()
+    .eq('visitor_id', req.visitorId)
+    .eq('league', league)
+    .eq('team_id', teamId);
+
+    if (error) {
+      console.error('Favorite removal failed:', error.message);
+    
+      return res.status(500).json({
+        error: 'Could not remove favorite.'
+      });
+    }
+
+  return res.json({
+    message: 'Favorite removed.'
+  });
+});
+
+
+// Get NBA teams
+app.get('/api/teams/nba', async (req, res) => {
+  try {
+      const response = await fetch(
+          'https://api.balldontlie.io/v1/teams',
+          {
+              headers: {
+                  Authorization: process.env.BALLDONTLIE_API_KEY
+              }
+          }
+      );
+
+      if (!response.ok) {
+          return res.status(response.status).json({
+              error: 'Could not retrieve NBA teams.'
+          });
+      }
+
+      const data = await response.json();
+      res.json(data);
+  } catch (error) {
+      res.status(500).json({
+          error: 'Unable to connect to sports API.'
+      });
+  }
+});
+
+// Get NFL teams
+app.get('/api/teams/nfl', async (req, res) => {
+  try {
+      const response = await fetch(
+          'https://api.balldontlie.io/nfl/v1/teams',
+          {
+              headers: {
+                  Authorization: process.env.BALLDONTLIE_API_KEY
+              }
+          }
+      );
+
+      if (!response.ok) {
+          return res.status(response.status).json({
+              error: 'Could not retrieve NFL teams.'
+          });
+      }
+
+      const data = await response.json();
+      res.json(data);
+  } catch (error) {
+      res.status(500).json({
+          error: 'Unable to connect to sports API.'
+      });
+  }
+});
+
+
+// Get NBA games for a selected team
+app.get('/api/games/nba/:teamId', async (req, res) => {
+  try {
+      const teamId = req.params.teamId;
+
+      const response = await fetch(
+          `https://api.balldontlie.io/v1/games?team_ids[]=${teamId}&seasons[]=2026&per_page=100`,
+          {
+              headers: {
+                  Authorization: process.env.BALLDONTLIE_API_KEY
+              }
+          }
+      );
+
+      if (!response.ok) {
+          return res.status(response.status).json({
+              error: 'Could not retrieve NBA games.'
+          });
+      }
+
+      const data = await response.json();
+      res.json(data);
+  } catch (error) {
+      res.status(500).json({
+          error: 'Unable to connect to sports API.'
+      });
+  }
+});
+
+
+// Get NFL games for a selected team
+app.get('/api/games/nfl/:teamId', async (req, res) => {
+  try {
+      const teamId = req.params.teamId;
+
+      const response = await fetch(
+          `https://api.balldontlie.io/nfl/v1/games?team_ids[]=${teamId}&seasons[]=2026&per_page=100`,
+          {
+              headers: {
+                  Authorization: process.env.BALLDONTLIE_API_KEY
+              }
+          }
+      );
+
+      if (!response.ok) {
+          return res.status(response.status).json({
+              error: 'Could not retrieve NFL games.'
+          });
+      }
+
+      const data = await response.json();
+      res.json(data);
+  } catch (error) {
+      res.status(500).json({
+          error: 'Unable to connect to sports API.'
+      });
+  }
+});
+
+
+
+
 if (require.main === module) {
   const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`GameTrack running at http://localhost:${port}`));

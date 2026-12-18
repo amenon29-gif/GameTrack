@@ -4,11 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GameTrack</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <header>
     <h1>GameTrack</h1>
     <p>Follow your favorite NBA and NFL teams.</p>
+  </header>
+
+  <nav>
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="about.html">About</a></li>
+      </ul>
+  </nav>
+
+  <main>
+
+      <section id="team-search">
+          <h2>Find Your Team</h2>
+
+          <label for="league">Select League:</label>
+          <select id="league">
+              <option value="nba">NBA</option>
+              <option value="nfl">NFL</option>
+          </select>
+
+          <label for="team-name">Team Name:</label>
+          <input type="text" id="team-name" placeholder="Enter team name">
+
+          <button id="search-button">Search</button>
+      </section>
+
+      <section id="search-results">
+          <h2>Search Results</h2>
+          <div id="team-results"></div>
+      </section>
+
+      <section id="team-details" hidden>
+          <h2 id="selected-team"></h2>
+          <p id="team-information"></p>
+          <button id="save-favorite">Save to Favorites</button>
+      </section>
+
+      <section id="game-information" hidden>
+
+          <h2>Recent Games</h2>
+          <div id="recent-games"></div>
+
+          <h2>Upcoming Games</h2>
+          <div id="upcoming-games"></div>
+
+          <h2>Recent Game Scores</h2>
+          <canvas id="score-chart"></canvas>
+
+      </section>
+
   </main>
+
+  <footer>
+      <p>GameTrack | INST377 Final Project</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="home.js"></script>
+
 </body>
 </html>
